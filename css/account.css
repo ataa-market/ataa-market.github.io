@@ -1,0 +1,57 @@
+:root{--bg:#f6f3ea;--card:#fff;--ink:#1c2b24;--muted:#6a7a72;--line:#e6e1d3;--green:#1f6b45;--green-d:#154d32;--green-s:#e4f1e9;--red:#c0392b;--red-s:#fbe6e3;--gold:#d9a441;color-scheme:light;--display:'Aref Ruqaa','Tajawal',serif;--body:'Tajawal',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);min-height:100vh}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:linear-gradient(160deg,var(--green),var(--green-d));color:#fff;border-radius:0 0 28px 28px;padding:max(26px,env(safe-area-inset-top,0px)) 16px 70px;text-align:center}
+.top .logo{width:64px;height:64px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font:700 32px var(--display);margin:0 auto 6px}
+.top h1{font:700 34px var(--display);margin:0}.top p{margin:2px 0 0;opacity:.88}
+.wrap{max-width:520px;margin:-46px auto 0;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 4px 16px #1c2b2410}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:15px;color:var(--muted)}
+input{width:100%;min-height:52px;min-width:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.btn{border:0;background:var(--green);color:#fff;font-weight:800;font-size:19px;border-radius:14px;min-height:54px;cursor:pointer}
+.btn:disabled{opacity:.7}
+.err{color:var(--red);font-weight:700;margin:0;min-height:1.4em}
+.hint{color:var(--muted);font-size:14px;margin:10px 4px 0;text-align:center}
+.res{margin-top:0}
+.hero{text-align:center;border-radius:22px;padding:20px 14px}
+.hero.debt{background:var(--red-s);border:1px solid #f0c6c0}.hero.ok{background:var(--green-s);border:1px solid #c4e0cd}
+.hero small{display:block;color:var(--muted);font-size:15px}.hero h2{margin:2px 0;font:800 20px var(--body)}
+.hero b{display:block;font-size:34px;line-height:1.35;font-variant-numeric:tabular-nums}
+.hero.debt b{color:var(--red)}.hero.ok b{color:var(--green-d)}
+h3{font:700 22px var(--display);margin:22px 0 6px}
+.hist{display:grid;gap:6px}
+.h{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.h .t{flex:1;min-width:0;overflow-wrap:anywhere}.h .t small{display:block;color:var(--muted);font-size:13px}
+.h b{white-space:nowrap;font-variant-numeric:tabular-nums}.h .p{color:var(--red)}.h .m{color:var(--green-d)}
+.again{margin-top:14px;width:100%;background:none;border:1.5px solid var(--line);color:var(--ink);font-size:16px;min-height:46px}
+.owner{display:block;text-align:center;margin-top:26px;font-size:13px;color:var(--muted);text-decoration:none}
+/* هوية عطاء: أبيض وأسود مع أخضر، كما على اللوحة */
+:root{--display:'Reem Kufi','IBM Plex Sans Arabic',serif;--body:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;--bg:#f7f7f4}
+.brand{text-align:center;display:grid;justify-items:center;gap:2px;margin-bottom:22px}
+.brand .house{margin-bottom:6px}
+.brand .kicker{font:600 14px var(--body);letter-spacing:.35em;color:#555;padding-inline-start:.35em}
+.brand h1{font:700 78px/1.15 var(--display);color:#111;margin:0}
+.brand .rule{width:96px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1f6b45 0 70%,#111 70%);margin:4px 0 8px}
+.brand .sub{margin:0;color:#333;font:600 18px var(--body)}
+#lock{background:#fff;min-height:100vh;max-width:none;padding-top:max(40px,env(safe-area-inset-top,0px));border-top:8px solid #1f6b45}
+#lock>*{max-width:460px;margin-inline:auto}
+#lock form{border:1.5px solid #111;box-shadow:none;border-radius:16px}
+#lock .btn.green{background:#111;border-color:#111;font-size:19px}
+#lock input{border-radius:12px}
+#lock .enc{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;color:#333;font:600 15px var(--body)}
+#lock .enc .ico{font-size:18px}
+.top.pub{background:#fff;color:#111;border-radius:0;border-top:8px solid #1f6b45;border-bottom:1px solid #e3e3dc;padding:max(26px,env(safe-area-inset-top,0px)) 16px 34px;box-shadow:none}
+.top.pub::after{display:none}
+.top.pub .brand{margin:0}
+.top.pub .brand h1{font-size:62px;color:#111}
+body.pubpage{background:#fff}
+.pubpage .wrap{margin-top:0;padding-top:24px}
+.pubpage .card{border:1.5px solid #111;box-shadow:none}
+.pubpage .btn{background:#111;border-radius:12px}
+.pubpage .again{background:none;color:#111;border:1.5px solid #111}
+.pubpage .hint{display:flex;justify-content:center;gap:8px;align-items:center;font:600 15px var(--body);color:#333}
+.notice{text-align:center;line-height:1.9}.notice b{display:block;font-size:19px;margin-bottom:6px}

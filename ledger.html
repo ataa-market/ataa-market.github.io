@@ -4,113 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#1f6b45">
 <title>دفتر الدين - سوبر ماركت عطاء</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
-<style>
-/* دفتر حسابات نظيف: رأس أخضر، بطاقات بيضا على خلفية كريمية، أحمر للدين وأخضر للتسديد، أزرار كبيرة */
-:root{--bg:#f6f3ea;--card:#fff;--ink:#1c2b24;--muted:#6a7a72;--line:#e6e1d3;--green:#1f6b45;--green-d:#154d32;--green-s:#e4f1e9;--red:#c0392b;--red-s:#fbe6e3;--gold:#d9a441;color-scheme:light;
---display:'Aref Ruqaa','Tajawal',serif;--body:'Tajawal',system-ui,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);direction:rtl;min-height:100vh}
-[hidden]{display:none!important}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:640px;margin-inline:auto;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
-h1,h2{font-family:var(--display);margin:0;line-height:1.3}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 16px;font-weight:700;min-height:48px}
-.btn.green{background:var(--green);border-color:var(--green);color:#fff}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn.ghost{background:none}.btn.small{min-height:40px;padding:6px 14px;font-size:15px}
-input,select{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;min-width:0}
-label{display:grid;gap:4px;font-size:15px;color:var(--muted)}
-.note{color:var(--muted);font-size:14px;margin:4px 0}.err{color:var(--red);font-weight:700;font-size:15px;margin:6px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 2px 10px #1c2b2408}
-/* قفل */
-#lock{padding-block:max(36px,env(safe-area-inset-top,0px)) 40px}
-#lock .logo{width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 38px var(--display);margin:0 auto 10px}
-#lock h1{font-size:38px;color:var(--green-d);text-align:center}
-#lock .sub{text-align:center;color:var(--muted);margin:0 0 20px}
-#lock form{display:grid;gap:12px}
-.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink)}.chk input{width:22px;min-height:22px;height:22px}
-/* رأس */
-.top{background:linear-gradient(160deg,var(--green),var(--green-d));color:#fff;padding-top:env(safe-area-inset-top,0px);border-radius:0 0 26px 26px}
-.top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:12px 54px}
-.top h1{font-size:27px}.top small{display:block;font:500 14px var(--body);opacity:.85}
-.top .btn{background:#ffffff22;border-color:#ffffff33;color:#fff}
-.sync{font-size:13px;display:flex;align-items:center;gap:6px;border:0;background:#ffffff22;color:#fff;padding:6px 12px;border-radius:99px}
-.dot{width:9px;height:9px;border-radius:50%;background:#7be3a6}.sync.busy .dot,.sync.wait .dot{background:var(--gold)}.sync.err .dot{background:#ff8a7d}
-#menu{position:absolute;inset-inline-start:0;top:calc(100% - 44px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px;display:grid;gap:6px;z-index:6;min-width:230px;box-shadow:0 10px 28px #0003}
-#menu .btn{color:var(--ink);background:var(--card);border-color:var(--line)}
-/* ملخص */
-.sum{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:-40px}
-.sum .card{padding:12px 14px}.sum span{font-size:14px;color:var(--muted)}.sum b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.35}
-.sum .debt b{color:var(--red)}
-.tools{display:grid;gap:10px;margin-top:14px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fit{flex:0 0 auto}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.seg button{flex:1;border:0;background:none;padding:10px;font-weight:700;min-height:46px}
-.seg button[aria-pressed="true"]{background:var(--green);color:#fff}
-#newBox{display:grid;gap:10px;margin-top:10px}
-#pubMsg{font-size:13px;color:var(--muted);margin:8px 2px 0;min-height:1em}
-/* قائمة */
-#list{margin-block:12px 100px;display:grid;gap:8px}
-.cust{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 14px;min-height:68px;box-shadow:0 2px 8px #1c2b2406}
-.av{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 19px var(--body);color:#fff}
-.cust .mid{flex:1;min-width:0}.cust .n{font-weight:800;font-size:18px;overflow-wrap:anywhere}.cust .s{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.chip{font-weight:800;font-size:16px;white-space:nowrap;border-radius:99px;padding:3px 12px;font-variant-numeric:tabular-nums}
-.pos{color:var(--red);background:var(--red-s)}.zero{color:var(--green);background:var(--green-s)}.neg{color:var(--green-d);background:var(--green-s)}
-.empty{text-align:center;color:var(--muted);padding:34px 12px;border:2px dashed var(--line);border-radius:20px}
-.fab{position:fixed;inset-inline-start:max(16px,env(safe-area-inset-left,0px));inset-block-end:max(18px,env(safe-area-inset-bottom,0px));z-index:8;border:0;background:var(--green);color:#fff;border-radius:99px;padding:15px 24px;font-weight:800;font-size:18px;box-shadow:0 8px 22px #1f6b4566}
-/* تفاصيل */
-#detail{padding-bottom:70px}
-.dtop{background:linear-gradient(160deg,var(--green),var(--green-d));color:#fff;padding:env(safe-area-inset-top,0px) 0 0;border-radius:0 0 26px 26px}
-.dtop .wrap{display:flex;align-items:center;gap:10px;padding-block:12px 54px}
-.dtop h2{font-size:28px;flex:1;overflow-wrap:anywhere}.dtop .btn{background:#ffffff22;border-color:#ffffff33;color:#fff}
-.bal{margin-top:-40px;text-align:center}.bal b{display:block;font-size:32px;font-variant-numeric:tabular-nums;line-height:1.3}.bal span{color:var(--muted);font-size:14px}
-.bal.debt{background:var(--red-s);border-color:#f0c6c0}.bal.ok{background:var(--green-s);border-color:#c4e0cd}
-.entry{display:grid;gap:10px;margin-block:12px}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big .btn{font-size:20px;min-height:58px}
-#amt{font-size:28px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
-.hist{display:grid;gap:6px;margin-top:8px}
-.h{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
-.h .t{flex:1;min-width:0;overflow-wrap:anywhere}.h .t small{display:block;color:var(--muted);font-size:13px}
-.h b{font-variant-numeric:tabular-nums;white-space:nowrap}.h b.pos{background:none}.h b.neg{background:none}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-h3.sec{font:700 21px var(--display);margin:22px 0 4px}
-#toast{position:fixed;inset-inline:12px;inset-block-end:max(14px,env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:520px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:30}
-#toast button{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:6px 14px;font-weight:700}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-#remList .h{gap:8px}#remPanel{margin-top:10px}
-
-/* هوية عطاء: أبيض وأسود مع أخضر، كما على اللوحة */
-:root{--display:'Reem Kufi','IBM Plex Sans Arabic',serif;--body:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;--bg:#f7f7f4}
-.brand{text-align:center;display:grid;justify-items:center;gap:2px;margin-bottom:22px}
-.brand .house{margin-bottom:6px}
-.brand .kicker{font:600 14px var(--body);letter-spacing:.35em;color:#555;padding-inline-start:.35em}
-.brand h1{font:700 78px/1.15 var(--display);color:#111;margin:0}
-.brand .rule{width:96px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1f6b45 0 70%,#111 70%);margin:4px 0 8px}
-.brand .sub{margin:0;color:#333;font:600 18px var(--body)}
-#lock{background:#fff;min-height:100vh;max-width:none;padding-top:max(40px,env(safe-area-inset-top,0px));border-top:8px solid #1f6b45}
-#lock>*{max-width:460px;margin-inline:auto}
-#lock form{border:1.5px solid #111;box-shadow:none;border-radius:16px}
-#lock .btn.green{background:#111;border-color:#111;font-size:19px}
-#lock input{border-radius:12px}
-#lock .enc{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;color:#333;font:600 15px var(--body)}
-#lock .enc .ico{font-size:18px}
-.top.pub{background:#fff;color:#111;border-radius:0;border-top:8px solid #1f6b45;border-bottom:1px solid #e3e3dc;padding:max(26px,env(safe-area-inset-top,0px)) 16px 34px;box-shadow:none}
-.top.pub::after{display:none}
-.top.pub .brand{margin:0}
-.top.pub .brand h1{font-size:62px;color:#111}
-body.pubpage{background:#fff}
-.pubpage .wrap{margin-top:0;padding-top:24px}
-.pubpage .card{border:1.5px solid #111;box-shadow:none}
-.pubpage .btn{background:#111;border-radius:12px}
-.pubpage .again{background:none;color:#111;border:1.5px solid #111}
-.pubpage .hint{display:flex;justify-content:center;gap:8px;align-items:center;font:600 15px var(--body);color:#333}
-#lock .brand h1{color:#111;font-size:78px;text-align:center}
-#lock input[type=checkbox]{accent-color:#111}
-</style>
+<link rel="stylesheet" href="css/ledger.css?v=2">
 </head>
 <body>
 
@@ -120,8 +18,8 @@ body.pubpage{background:#fff}
     <label id="tkRow">مفتاح الدخول (GitHub)<input id="tk" type="password" autocomplete="off"></label>
     <label>كلمة مرور الدفتر<input id="ps" type="password" autocomplete="off"></label>
     <label id="setupRow" hidden>تأكيد كلمة المرور<input id="ps2" type="password" autocomplete="off"></label>
-    <p class="note" id="setupNote" hidden><b>أول استخدام:</b> اختر كلمة مرور للدفتر (ست خانات على الأقل) واحفظها جيداً. إذا فُقدت لا يمكن استرجاع الدفتر.</p>
-    <label class="chk"><input id="rem" type="checkbox" checked> تذكّرني على هذا الجهاز</label>
+    <p class="note" id="setupNote" hidden><b>أول استخدام:</b> اختر كلمة مرور للدفتر (عشر خانات على الأقل، يفضّل جملة طويلة) واحفظها جيداً. إذا فُقدت لا يمكن استرجاع الدفتر.</p>
+    <label class="chk"><input id="rem" type="checkbox"> تذكّرني على جهاز المحل فقط</label>
     <button class="btn green" id="go">فتح الدفتر</button>
     <p class="err" id="lockErr" role="alert"></p>
   </form>
@@ -137,8 +35,6 @@ body.pubpage{background:#fff}
     </span>
     <div id="menu" hidden>
       <button class="btn small" id="pubNow">تحديث حسابات الزباين الآن</button>
-      <button class="btn small" id="exBal">تصدير الأرصدة (Excel)</button>
-      <button class="btn small" id="exAll">تصدير كل الحركات (Excel)</button>
       <button class="btn small" id="remBtn">تذكير جماعي</button>
       <button class="btn small" id="bkBtn">نسخة احتياطية (تنزيل)</button>
       <button class="btn small" id="restoreBtn">استرجاع نسخة</button>
@@ -188,10 +84,19 @@ body.pubpage{background:#fff}
       <div class="acts">
         <button class="btn small" id="wa" type="button">تذكير بواتساب</button>
         <button class="btn small" id="waLink" type="button">ابعت رابط حسابه</button>
+        <button class="btn small" id="qrBtn" type="button">رمز QR ورابط الحساب</button>
         <button class="btn small" id="editBtn" type="button">تعديل</button>
         <button class="btn small" id="delC" type="button">حذف الزبون</button>
       </div>
       <p class="note" id="visNote"></p>
+      <section id="qrBox" class="card" hidden>
+        <h3 class="sec">رابط حساب الزبون</h3>
+        <p class="note" id="qrWho"></p>
+        <canvas id="qrCv" aria-label="رمز QR لحساب الزبون"></canvas>
+        <input id="linkOut" readonly aria-label="رابط الحساب">
+        <div class="row"><button type="button" class="btn small green" id="linkCopy">نسخ الرابط</button><button type="button" class="btn small ghost" id="qrClose">إغلاق</button></div>
+        <p class="note">هذا الرابط خاص بهذا الزبون فقط، لا تشاركه مع غيره.</p>
+      </section>
       <form id="editBox" class="card entry" hidden>
         <label>الاسم<input id="eName" required></label>
         <label>الهاتف<input id="ePhone" inputmode="tel"></label>
@@ -204,250 +109,8 @@ body.pubpage{background:#fff}
   <div id="toast" hidden><span id="toastT"></span><button id="toastU" type="button" hidden>تراجع</button></div>
 </div>
 
-<script>
-// عدّل هون إذا تغيّر اسم المنظمة أو المستودع
-const REPO="ataa-market/ataa-market.github.io";
-const FILE="ledger.json",PUB="public.json",DATA_BRANCH="data",API="https://api.github.com/repos/"+REPO+"/";
-const RATE=159; // سعر الدولار بالليرة الجديدة، للترتيب فقط
-const PUB_ITER=150000,PUB_SALT="ataa-ledger-public-v1";
-const $=id=>document.getElementById(id);
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const ND=s=>String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٫]/g,".").replace(/[٬،,]/g,"");
-const te=new TextEncoder(),td=new TextDecoder();
-const b64e=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
-const b64d=s=>Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const nf=new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
-const df=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Asia/Damascus"});
-const dateEl=ts=>{const x=el("span");x.dir="ltr";x.style.unicodeBidi="isolate";x.textContent=df.format(new Date(ts)).replace(",","");return x};
-let token="",pass="",ckey=null,salt=null,sha=null,legacySha=null,data={customers:[],entries:[]};
-const ui={view:"debt",sort:"debt",q:"",cid:null,cur:"SYP"};
-const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
-
-/* ---------- GitHub + تشفير الدفتر ---------- */
-async function gh(path,opt={}){return fetch(API+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json",...(opt.headers||{})}})}
-function authErr(r){return Error(r.status===401?"مفتاح الدخول غير صحيح أو منتهي الصلاحية.":r.status===403||r.status===404?"المفتاح ما عنده صلاحية التعديل.":"ما انحفظ ("+r.status+").")}
-async function readFile(name,ref){
-  const r=await gh("contents/"+name+"?ref="+ref+"&t="+Date.now());
-  if(r.status===404)return null;
-  if(r.status===401)throw Error("مفتاح الدخول غير صحيح أو منتهي الصلاحية.");
-  if(!r.ok)throw Error(r.status===403?"المفتاح ما عنده صلاحية.":"ما قدرنا نوصل للملف ("+r.status+").");
-  const j=await r.json();
-  const text=j.content?td.decode(b64d(j.content)):await (await gh("contents/"+name+"?ref="+ref,{headers:{Accept:"application/vnd.github.raw+json"}})).text();
-  return{sha:j.sha,json:JSON.parse(text)}}
-async function ensureBranch(){
-  const r=await gh("git/ref/heads/"+DATA_BRANCH);if(r.ok)return;
-  if(r.status===401)throw Error("مفتاح الدخول غير صحيح أو منتهي الصلاحية.");
-  const m=await gh("git/ref/heads/main");if(!m.ok)throw authErr(m);
-  const c=await gh("git/refs",{method:"POST",body:JSON.stringify({ref:"refs/heads/"+DATA_BRANCH,sha:(await m.json()).object.sha})});
-  if(!c.ok&&c.status!==422)throw authErr(c)}
-async function loadLedger(){const f=await readFile(FILE,DATA_BRANCH);if(f){sha=f.sha;return f.json}return null}
-async function deriveKey(p,s){const m=await crypto.subtle.importKey("raw",te.encode(p),"PBKDF2",false,["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:s,iterations:250000},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));
-  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},ckey,te.encode(JSON.stringify(obj))));
-  return{v:1,salt:b64e(salt),iv:b64e(iv),data:b64e(ct)}}
-async function openFile(f,key){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(f.iv)},key,b64d(f.data));return JSON.parse(td.decode(pt))}
-function merge(a,b){
-  const mix=(x,y,key)=>{const m=new Map();[...y,...x].forEach(i=>{const o=m.get(i.id);if(!o){m.set(i.id,i);return}
-    const win=key&&(i.u||0)<(o.u||0)?o:i;m.set(i.id,{...win,...((i.del||o.del)?{del:true}:{})})});return[...m.values()]};
-  return{customers:mix(a.customers,b.customers,true),entries:mix(a.entries,b.entries,false)}}
-
-/* ---------- حفظ الدفتر (على فرع data حتى ما يعيد بناء الموقع) ---------- */
-let saving=false,dirty=false,timer=null,syncState="ok",syncMsg="";
-function setSync(s,m){syncState=s;syncMsg=m||"";const b=$("sync");b.className="sync "+s;
-  $("syncT").textContent=s==="ok"?"محفوظ":s==="err"?"ما انحفظ، اضغط":"عم نحفظ…";b.title=m||""}
-function touch(){dirty=true;setSync("wait");clearTimeout(timer);timer=setTimeout(flush,400);schedulePub()}
-async function flush(){
-  if(saving)return;saving=true;let good=true;
-  try{while(dirty){dirty=false;setSync("busy");let ok=false;
-    for(let t=0;t<4&&!ok;t++){
-      const body={message:"update",branch:DATA_BRANCH,content:b64e(te.encode(JSON.stringify(await seal(data)))),...(sha?{sha}:{})};
-      const r=await gh("contents/"+FILE,{method:"PUT",body:JSON.stringify(body)});
-      if(r.ok){sha=(await r.json()).content.sha;ok=true}
-      else if(r.status===409||r.status===422){const rem=await loadLedger();if(rem){let rd;try{rd=await openFile(rem,ckey)}catch(e){throw Error("تغيّر الدفتر على GitHub ولا يُفتح بكلمة المرور هذه.")}data=merge(data,rd);render()}}
-      else throw authErr(r)}
-    if(!ok)throw Error("ما قدرنا نحفظ. جرّب مرة ثانية.")}
-    setSync("ok")}
-  catch(e){dirty=true;good=false;setSync("err",e.message)}
-  saving=false;return good}
-window.addEventListener("beforeunload",e=>{if(dirty||saving||pubDirty){e.preventDefault();e.returnValue=""}});
-$("sync").onclick=()=>{if(syncState==="err"){alert(syncMsg||"");flush()}};
-
-/* ---------- حساب الزباين العام (مشفّر: ما بينفتح إلا بالاسم والهاتف) ---------- */
-const normName=s=>ND(s).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\p{L}\p{N}]/gu,"");
-const normPhone=p=>ND(p).replace(/\D/g,"").slice(-9);
-const hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
-async function pubKeys(c){const m=await crypto.subtle.importKey("raw",te.encode(normName(c.name)+"|"+normPhone(c.phone)),"PBKDF2",false,["deriveBits"]);
-  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode(PUB_SALT),iterations:PUB_ITER},m,512));
-  return{k:hex(bits.slice(0,16)),key:await crypto.subtle.importKey("raw",bits.slice(32,64),"AES-GCM",false,["encrypt"])}}
-const pubLive=c=>!c.del&&c.phone&&normPhone(c.phone).length===9&&normName(c.name).length>0;
-function recent(cid){return data.entries.filter(e=>!e.del&&e.cid===cid).sort((a,b)=>b.ts-a.ts).slice(0,15)}
-function sigOf(c,s){return JSON.stringify([c.name,c.phone,s.SYP||0,s.USD||0,recent(c.id).map(e=>e.id)])}
-function pending(){const st=stats(),upd=[],rem=[];
-  data.customers.forEach(c=>{if(pubLive(c)){const s=st.get(c.id);if(s&&c.ps!==sigOf(c,s))upd.push(c)}else if(c.pk)rem.push(c)});
-  return{upd,rem}}
-let pubTimer=null,pubBusy=false,pubDirty=false;
-function pubMsg(m){$("pubMsg").textContent=m||""}
-function schedulePub(){pubDirty=true;clearTimeout(pubTimer);pubTimer=setTimeout(doPublish,15000)}
-async function doPublish(){
-  if(pubBusy||!ckey)return;clearTimeout(pubTimer);pubBusy=true;
-  try{const {upd,rem}=pending();
-    if(!upd.length&&!rem.length){pubDirty=false;pubBusy=false;return}
-    pubMsg("عم نحدّث حسابات الزباين…");
-    const st=stats(),news=[],oldK=rem.map(c=>c.pk);
-    for(const c of upd){const s=st.get(c.id),{k,key}=await pubKeys(c),iv=crypto.getRandomValues(new Uint8Array(12));
-      const payload={n:c.name,SYP:Math.round((s.SYP||0)*100)/100,USD:Math.round((s.USD||0)*100)/100,u:Date.now(),h:recent(c.id).map(e=>({t:e.ts,a:e.a,c:e.cur,n:e.note||""}))};
-      const d=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,te.encode(JSON.stringify(payload))));
-      news.push({c,k,sig:sigOf(c,s),item:{k,iv:b64e(iv),d:b64e(d)}});if(c.pk&&c.pk!==k)oldK.push(c.pk)}
-    let ok=false;
-    for(let t=0;t<4&&!ok;t++){
-      const f=await readFile(PUB,"main"),items=((f&&f.json.items)||[]).filter(i=>!oldK.includes(i.k)&&!news.some(n=>n.k===i.k));
-      items.push(...news.map(n=>n.item));
-      const r=await gh("contents/"+PUB,{method:"PUT",body:JSON.stringify({message:"update accounts",content:b64e(te.encode(JSON.stringify({v:1,items}))),...(f?{sha:f.sha}:{})})});
-      if(r.ok)ok=true;else if(r.status!==409&&r.status!==422)throw authErr(r)}
-    if(!ok)throw Error("ما قدرنا ننشر حسابات الزباين.");
-    news.forEach(n=>{n.c.pk=n.k;n.c.ps=n.sig});rem.forEach(c=>{delete c.pk;delete c.ps});
-    dirty=true;setSync("wait");clearTimeout(timer);timer=setTimeout(flush,200);
-    pubMsg("تحدّثت حسابات الزباين. بتظهر لهم بعد دقيقة أو دقيقتين.");
-    pubDirty=false;setTimeout(()=>pubMsg(""),8000)}
-  catch(e){pubMsg("ما تحدّثت حسابات الزباين: "+e.message)}
-  pubBusy=false;
-  if(pending().upd.length||pending().rem.length)pubTimer=setTimeout(doPublish,15000)}
-
-/* ---------- حساب ---------- */
-function stats(){
-  const m=new Map();data.customers.filter(c=>!c.del).forEach(c=>m.set(c.id,{c,SYP:0,USD:0,last:0,note:""}));
-  data.entries.filter(e=>!e.del).forEach(e=>{const s=m.get(e.cid);if(!s)return;s[e.cur]=(s[e.cur]||0)+e.a;if(e.ts>=s.last){s.last=e.ts;s.note=e.note||""}});
-  return m}
-function fmtBal(s,zero){const p=[];
-  [["SYP"," ل.س"],["USD"," دولار"]].forEach(([k,u])=>{const v=Math.round((s[k]||0)*100)/100;if(v>0)p.push(nf.format(v)+u);else if(v<0)p.push("له "+nf.format(-v)+u)});
-  return p.length?p.join(" + "):(zero||"0")}
-const owed=s=>["SYP","USD"].some(k=>(s[k]||0)>0.005);
-const keyVal=s=>(s.SYP||0)+(s.USD||0)*RATE;
-function phoneWa(p){let d=ND(p).replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="963"+d.slice(1);return d}
-const HUES=["#1f6b45","#2a6f97","#8a5a9e","#b5651d","#a23b5a","#3d7a7a"];
-const hue=n=>HUES[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%HUES.length];
-
-/* ---------- الواجهة ---------- */
-function render(){
-  const st=stats(),q=ND(ui.q).trim().toLowerCase();
-  let tot={SYP:0,USD:0},cnt=0;st.forEach(s=>{["SYP","USD"].forEach(k=>{if((s[k]||0)>0)tot[k]+=s[k]});if(owed(s))cnt++});
-  $("sumDebt").textContent=fmtBal(tot);$("sumCnt").textContent=cnt;
-  let rows=[...st.values()].filter(s=>(ui.view==="all"||owed(s))&&(!q||(s.c.name+" "+(s.c.phone||"")).toLowerCase().includes(q)));
-  rows.sort(ui.sort==="name"?(a,b)=>a.c.name.localeCompare(b.c.name,"ar"):ui.sort==="recent"?(a,b)=>(b.last||b.c.ts||0)-(a.last||a.c.ts||0):(a,b)=>keyVal(b)-keyVal(a));
-  $("list").replaceChildren(...(rows.length?rows.map(s=>{
-    const b=el("button","cust");b.type="button";
-    const av=el("span","av",[...s.c.name.trim()][0]||"?");av.style.background=hue(s.c.name);
-    const mid=el("span","mid"),sub=el("div","s");if(s.last){sub.append(dateEl(s.last));if(s.note)sub.append(" · "+s.note)}else sub.textContent="ما في حركات";
-    mid.append(el("div","n",s.c.name),sub);
-    b.append(av,mid,el("span","chip "+(owed(s)?"pos":(keyVal(s)<0?"neg":"zero")),fmtBal(s,"0")));b.onclick=()=>openDetail(s.c.id);return b}):
-    [el("div","empty",data.customers.some(c=>!c.del)?(q?"ما لقينا زبون بهالاسم.":"ما في ديون حالياً."):"الدفتر فاضي. اضغط \"+ زبون جديد\" وابدأ.")]));
-  if(ui.cid)drawDetail()}
-function drawDetail(){
-  const s=stats().get(ui.cid);if(!s){closeDetail();return}
-  $("dName").textContent=s.c.name;$("dBal").textContent=fmtBal(s,"0");
-  $("balCard").className="card bal "+(owed(s)?"debt":"ok");$("dBal").style.color=owed(s)?"var(--red)":"var(--green-d)";
-  $("dPhone").textContent=s.c.phone||"ما في رقم هاتف";$("wa").hidden=!s.c.phone;$("waLink").hidden=!s.c.phone;
-  $("visNote").textContent=pubLive(s.c)?"الزبون بيقدر يشوف حسابه بالرابط باسمه ورقم هاتفه.":"أضف رقم هاتف (تعديل) حتى يقدر الزبون يشوف حسابه.";
-  const h=data.entries.filter(e=>!e.del&&e.cid===ui.cid).sort((a,b)=>b.ts-a.ts);
-  $("hist").replaceChildren(...(h.length?h.map(e=>{const row=el("div","h"),t=el("div","t",e.note||(e.a>0?"دين":"تسديد"));{const sm=el("small");sm.append(dateEl(e.ts));t.append(sm)}
-    const v=el("b",e.a>0?"pos":"neg",(e.a>0?"+":"−")+nf.format(Math.abs(e.a))+(e.cur==="USD"?" دولار":" ل.س"));
-    const d=el("button","btn small ghost","حذف");d.type="button";d.onclick=()=>{if(d.textContent==="حذف"){d.textContent="متأكد؟";setTimeout(()=>d.textContent="حذف",3000);return}delEntry(e.id)};
-    row.append(t,v,d);return row}):[el("div","empty","ما في حركات.")]))}
-function openDetail(id){ui.cid=id;$("app").querySelector("header").hidden=true;$("home").hidden=true;$("newBtn").hidden=true;$("detail").hidden=false;$("editBox").hidden=true;$("amt").value="";$("note").value="";$("entErr").textContent="";drawDetail();window.scrollTo(0,0);$("amt").focus()}
-function closeDetail(){ui.cid=null;$("detail").hidden=true;$("app").querySelector("header").hidden=false;$("home").hidden=false;$("newBtn").hidden=false;render()}
-let tt=null;function toast(m,undo){$("toastT").textContent=m;$("toast").hidden=false;$("toastU").hidden=!undo;$("toastU").onclick=()=>{undo();$("toast").hidden=true};clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,6000)}
-function addEntry(sign){
-  const raw=ND($("amt").value).trim(),n=Number(raw);
-  if(!raw||!isFinite(n)||n<=0){$("entErr").textContent="اكتب المبلغ بالأرقام.";$("amt").focus();return}
-  $("entErr").textContent="";
-  const e={id:uid(),cid:ui.cid,a:sign*n,cur:ui.cur,note:$("note").value.trim(),ts:Date.now()};data.entries.push(e);
-  const name=data.customers.find(c=>c.id===ui.cid).name;
-  $("amt").value="";$("note").value="";touch();render();
-  toast((sign>0?"تسجّل دين ":"تسجّل تسديد ")+nf.format(n)+(ui.cur==="USD"?" دولار":" ل.س")+" - "+name,()=>{e.del=true;touch();render()});$("amt").focus()}
-function delEntry(id){const e=data.entries.find(x=>x.id===id);if(e){e.del=true;touch();render();toast("انحذفت الحركة",()=>{delete e.del;touch();render()})}}
-$("addDebt").onclick=()=>addEntry(1);$("addPay").onclick=()=>addEntry(-1);
-$("entry").onsubmit=e=>e.preventDefault();
-$("amt").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("note").focus()}});
-$("note").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addEntry(1)}});
-document.querySelectorAll("#curSeg button").forEach(b=>b.onclick=()=>{ui.cur=b.dataset.c;ls("ataaCur",ui.cur);document.querySelectorAll("#curSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-document.querySelectorAll("#viewSeg button").forEach(b=>b.onclick=()=>{ui.view=b.dataset.v;document.querySelectorAll("#viewSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
-$("sort").onchange=()=>{ui.sort=$("sort").value;render()};
-$("q").addEventListener("input",()=>{ui.q=$("q").value;render()});
-$("newBtn").onclick=()=>{$("newBox").hidden=false;$("nName").value=$("q").value;$("nName").focus();$("newBox").scrollIntoView({block:"center"})};
-$("nCancel").onclick=()=>{$("newBox").hidden=true};
-$("newBox").onsubmit=e=>{e.preventDefault();const c={id:uid(),name:$("nName").value.trim(),phone:$("nPhone").value.trim(),ts:Date.now(),u:Date.now()};
-  if(!c.name)return;data.customers.push(c);$("newBox").hidden=true;$("nName").value="";$("nPhone").value="";$("q").value="";ui.q="";touch();openDetail(c.id)};
-$("back").onclick=closeDetail;
-$("editBtn").onclick=()=>{const c=data.customers.find(x=>x.id===ui.cid);$("eName").value=c.name;$("ePhone").value=c.phone||"";$("editBox").hidden=false;$("eName").focus()};
-$("eCancel").onclick=()=>{$("editBox").hidden=true};
-$("editBox").onsubmit=e=>{e.preventDefault();const c=data.customers.find(x=>x.id===ui.cid);c.name=$("eName").value.trim()||c.name;c.phone=$("ePhone").value.trim();c.u=Date.now();$("editBox").hidden=true;touch();render()};
-$("delC").onclick=()=>{const b=$("delC");if(b.textContent!=="حذف الزبون"){const c=data.customers.find(x=>x.id===ui.cid);c.del=true;c.u=Date.now();touch();b.textContent="حذف الزبون";closeDetail();toast("انحذف الزبون "+c.name,()=>{delete c.del;c.u=Date.now();touch();render()});return}
-  b.textContent="متأكد؟ احذفه مع حركاته";setTimeout(()=>b.textContent="حذف الزبون",3500)};
-const openWa=(c,msg)=>window.open("https://wa.me/"+phoneWa(c.phone)+"?text="+encodeURIComponent(msg),"_blank","noopener");
-$("wa").onclick=()=>{const s=stats().get(ui.cid),c=s.c;openWa(c,"السلام عليكم "+c.name+"، تذكير لطيف من سوبر ماركت عطاء: المبلغ المستحق عليكم "+fmtBal(s,"0")+". نشكر تعاملكم معنا.")};
-$("waLink").onclick=()=>{const c=data.customers.find(x=>x.id===ui.cid),link=new URL("./",location.href).href;
-  openWa(c,"السلام عليكم "+c.name+"، هاد رابط حسابك عند سوبر ماركت عطاء:\n"+link+"\nاكتب اسمك ("+c.name+") ورقم هاتفك وبتشوف رصيدك وحركاتك.")};
-
-/* ---------- تصدير ---------- */
-function csv(rows,name){const t="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-const day=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus"}).format(new Date());
-$("exBal").onclick=()=>{csv([["الاسم","الهاتف","الرصيد بالليرة","الرصيد بالدولار"],...[...stats().values()].map(s=>[s.c.name,s.c.phone||"",s.SYP||0,s.USD||0])],"ارصدة-"+day()+".csv");$("menu").hidden=true};
-$("exAll").onclick=()=>{const cn=new Map(data.customers.map(c=>[c.id,c.name]));csv([["التاريخ","الزبون","المبلغ","العملة","ملاحظة"],...data.entries.filter(e=>!e.del&&cn.has(e.cid)).sort((a,b)=>a.ts-b.ts).map(e=>[df.format(new Date(e.ts)),cn.get(e.cid),e.a,e.cur,e.note||""])],"حركات-"+day()+".csv");$("menu").hidden=true};
-$("menuBtn").onclick=()=>{$("menu").hidden=!$("menu").hidden};
-$("pubNow").onclick=()=>{$("menu").hidden=true;doPublish()};
-$("lockBtn").onclick=()=>{ls("ataaPass",null);location.reload()};
-$("outBtn").onclick=()=>{ls("ataaPass",null);ls("ataaToken",null);location.reload()};
-
-
-/* ---------- تذكير جماعي ونسخة احتياطية ---------- */
-const sentRem=new Set();
-function drawRem(){
-  const age=Number($("remAge").value)||0,st=[...stats().values()].filter(s=>owed(s));
-  const rows=st.filter(s=>s.c.phone&&(Date.now()-(s.last||s.c.ts||0))>=age*864e5).sort((a,b)=>keyVal(b)-keyVal(a));
-  const noPhone=st.filter(s=>!s.c.phone).length;
-  $("remNote").textContent=rows.length?rows.length+" زبون. اضغط \"ابعت\" عند كل واحد وبيفتح واتساب برسالة جاهزة.":"ما في زباين بهالشروط."+(noPhone?"":"");
-  if(noPhone)$("remNote").textContent+=" ("+noPhone+" عليهم دين بدون رقم هاتف.)";
-  $("remList").replaceChildren(...rows.map(s=>{const r=el("div","h"),t=el("div","t",s.c.name),sm=el("small");sm.append(fmtBal(s)+" · ");if(s.last)sm.append(dateEl(s.last));t.append(sm);
-    const b=el("button","btn small"+(sentRem.has(s.c.id)?" ghost":" green"),sentRem.has(s.c.id)?"انبعت ✓":"ابعت");b.type="button";
-    b.onclick=()=>{openWa(s.c,"السلام عليكم "+s.c.name+"، تذكير لطيف من "+document.title.replace("دفتر الدين - ","")+": المبلغ المستحق عليكم "+fmtBal(s,"0")+". نشكر تعاملكم معنا.");sentRem.add(s.c.id);drawRem()};
-    r.append(t,b);return r}))}
-$("remBtn").onclick=()=>{$("menu").hidden=true;$("remPanel").hidden=false;drawRem();$("remPanel").scrollIntoView({block:"start"})};
-$("remAge").onchange=drawRem;$("remClose").onclick=()=>{$("remPanel").hidden=true};
-$("bkBtn").onclick=async()=>{$("menu").hidden=true;
-  const o=await seal(data),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="ledger-backup-"+day()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  toast("نزلت نسخة احتياطية مشفّرة. احفظها بمكان آمن.")};
-$("restoreBtn").onclick=()=>{$("menu").hidden=true;$("restoreF").click()};
-$("restoreF").onchange=async()=>{const f=$("restoreF").files[0];$("restoreF").value="";if(!f)return;
-  try{const o=JSON.parse(await f.text()),rd=await openFile(o,await deriveKey(pass,b64d(o.salt)));
-    data=merge(data,rd);const now=Date.now();rd.customers.filter(c=>!c.del).forEach(c=>{const m=data.customers.find(x=>x.id===c.id);if(m&&m.del){delete m.del;m.u=now}});rd.entries.filter(x=>!x.del).forEach(x=>{const m=data.entries.find(y=>y.id===x.id);if(m)delete m.del});touch();render();toast("اتسترجعت النسخة ودُمجت مع الدفتر.")}
-  catch(e){toast("النسخة ما انفتحت. لازم تكون بنفس كلمة سر الدفتر.")}};
-/* ---------- الدخول ---------- */
-function start(){$("lock").hidden=true;$("app").hidden=false;ui.cur=ls("ataaCur")==="USD"?"USD":"SYP";
-  document.querySelectorAll("#curSeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===ui.cur));setSync("ok");render();
-  if(pending().upd.length||pending().rem.length)schedulePub()}
-async function unlock(auto){
-  const err=$("lockErr");err.textContent="";$("go").disabled=true;$("go").textContent="جارٍ الفتح…";
-  try{token=($("tk").value.trim())||ls("ataaToken")||"";pass=$("ps").value;
-    if(!token)throw Error("أدخل مفتاح الدخول.");if(!pass)throw Error("أدخل كلمة مرور الدفتر.");
-    let f=await loadLedger(),migrate=false;
-    if(!f){const old=await readFile(FILE,"main");if(old){f=old.json;legacySha=old.sha;migrate=true;sha=null}}
-    if(!f){
-      if($("setupRow").hidden){$("setupRow").hidden=false;$("setupNote").hidden=false;throw Error("لا يوجد دفتر بعد. أكّد كلمة المرور لإنشاء دفتر جديد.")}
-      if(pass.length<6)throw Error("يجب ألا تقل كلمة المرور عن 6 خانات.");
-      if(pass!==$("ps2").value)throw Error("كلمتا المرور غير متطابقتين.");
-      salt=crypto.getRandomValues(new Uint8Array(16));ckey=await deriveKey(pass,salt);data={customers:[],entries:[]};
-      await ensureBranch();dirty=true;if(!(await flush()))throw Error(syncMsg||"ما انحفظ الدفتر.")}
-    else{salt=b64d(f.salt);ckey=await deriveKey(pass,salt);try{data=await openFile(f,ckey)}catch(e){throw Error("كلمة المرور غير صحيحة.")}
-      if(migrate){await ensureBranch();dirty=true;if(await flush()&&legacySha){try{await gh("contents/"+FILE,{method:"DELETE",body:JSON.stringify({message:"move ledger to data branch",sha:legacySha,branch:"main"})})}catch(e){}}}}
-    ls("ataaToken",token);ls("ataaPass",$("rem").checked?pass:null);
-    start()}
-  catch(e){err.textContent=e.message;if(auto)ls("ataaPass",null)}
-  $("go").disabled=false;$("go").textContent="فتح الدفتر"}
-$("lockForm").onsubmit=e=>{e.preventDefault();unlock(false)};
-(()=>{const t=ls("ataaToken"),p=ls("ataaPass");if(t)$("tkRow").hidden=true;if(t&&p){$("ps").value=p;unlock(true)}})();
-</script>
+<script src="js/common.js?v=2"></script>
+<script src="js/qr.js?v=2"></script>
+<script src="js/ledger.js?v=2"></script>
 </body>
 </html>
