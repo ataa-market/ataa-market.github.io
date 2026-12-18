@@ -49,7 +49,7 @@ h3{font:700 22px var(--display);margin:22px 0 6px}
     <button class="btn" id="go">عرض حسابي</button>
     <p class="err" id="err" role="alert"></p>
   </form>
-  <p class="hint" id="hint">حسابك مشفّر، ما حدا بيشوفه غيرك باسمك ورقم هاتفك.<br>التحديث بيظهر بعد دقيقة أو دقيقتين من تسجيل الحركة.</p>
+  <p class="hint" id="hint">حسابك مشفّر، ما حدا بيشوفه غيرك باسمك ورقم هاتفك.<br>التحديث بيظهر خلال دقيقة تقريباً من تسجيل الحركة.</p>
   <section class="res" id="res" hidden></section>
   <a class="owner" href="ledger.html">دخول صاحب المحل</a>
 </main>
@@ -84,8 +84,10 @@ $("f").onsubmit=async e=>{
   if(!nn||ph.length<9){err.textContent="اكتب اسمك ورقم هاتفك كاملاً.";return}
   $("go").disabled=true;$("go").textContent="عم نفتح حسابك…";
   try{
-    const r=await fetch("public.json?t="+Date.now(),{cache:"no-store"});
-    const list=r.ok?(await r.json()).items||[]:[];
+    let list=null;
+    try{const a=await fetch("https://api.github.com/repos/ataa-market/ataa-market.github.io/contents/public.json?ref=main",{cache:"no-store",headers:{Accept:"application/vnd.github.raw+json"}});
+      if(a.ok)list=(await a.json()).items||[]}catch(_){}
+    if(!list){const r=await fetch("public.json?t="+Date.now(),{cache:"no-store"});list=r.ok?(await r.json()).items||[]:[]}
     const m=await crypto.subtle.importKey("raw",te.encode(nn+"|"+ph),"PBKDF2",false,["deriveBits"]);
     const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode(PUB_SALT),iterations:PUB_ITER},m,512));
     const k=hex(bits.slice(0,16)),it=list.find(i=>i.k===k);
