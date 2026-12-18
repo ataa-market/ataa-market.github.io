@@ -81,6 +81,7 @@ h3.sec{font:700 21px var(--display);margin:22px 0 4px}
 #toast{position:fixed;inset-inline:12px;inset-block-end:max(14px,env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:520px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:30}
 #toast button{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:6px 14px;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+#remList .h{gap:8px}#remPanel{margin-top:10px}
 </style>
 </head>
 <body>
@@ -112,6 +113,10 @@ h3.sec{font:700 21px var(--display);margin:22px 0 4px}
       <button class="btn small" id="pubNow">تحديث حسابات الزباين الآن</button>
       <button class="btn small" id="exBal">تصدير الأرصدة (Excel)</button>
       <button class="btn small" id="exAll">تصدير كل الحركات (Excel)</button>
+      <button class="btn small" id="remBtn">تذكير جماعي</button>
+      <button class="btn small" id="bkBtn">نسخة احتياطية (تنزيل)</button>
+      <button class="btn small" id="restoreBtn">استرجاع نسخة</button>
+      <input type="file" id="restoreF" accept=".json,application/json" hidden>
       <button class="btn small" id="lockBtn">قفل الدفتر</button>
       <button class="btn small" id="outBtn">تسجيل خروج</button>
     </div>
@@ -132,6 +137,13 @@ h3.sec{font:700 21px var(--display);margin:22px 0 4px}
       <div class="row"><button class="btn green">إضافة وفتح</button><button type="button" class="btn ghost" id="nCancel">إلغاء</button></div>
     </form>
     <p id="pubMsg" role="status"></p>
+    <section id="remPanel" class="card" hidden>
+      <h3 class="sec">تذكير جماعي</h3>
+      <label>الزباين اللي ما تحركت حساباتهم من<select id="remAge"><option value="0">أي مدة</option><option value="7">7 أيام</option><option value="14">14 يوم</option><option value="30">30 يوم</option></select></label>
+      <p class="note" id="remNote"></p>
+      <div id="remList" class="hist"></div>
+      <button type="button" class="btn ghost" id="remClose" style="width:100%;margin-top:8px">إغلاق</button>
+    </section>
     <div id="list"></div>
   </main>
   <button class="fab" id="newBtn" type="button">+ زبون جديد</button>
@@ -363,6 +375,29 @@ $("pubNow").onclick=()=>{$("menu").hidden=true;doPublish()};
 $("lockBtn").onclick=()=>{ls("ataaPass",null);location.reload()};
 $("outBtn").onclick=()=>{ls("ataaPass",null);ls("ataaToken",null);location.reload()};
 
+
+/* ---------- تذكير جماعي ونسخة احتياطية ---------- */
+const sentRem=new Set();
+function drawRem(){
+  const age=Number($("remAge").value)||0,st=[...stats().values()].filter(s=>owed(s));
+  const rows=st.filter(s=>s.c.phone&&(Date.now()-(s.last||s.c.ts||0))>=age*864e5).sort((a,b)=>keyVal(b)-keyVal(a));
+  const noPhone=st.filter(s=>!s.c.phone).length;
+  $("remNote").textContent=rows.length?rows.length+" زبون. اضغط \"ابعت\" عند كل واحد وبيفتح واتساب برسالة جاهزة.":"ما في زباين بهالشروط."+(noPhone?"":"");
+  if(noPhone)$("remNote").textContent+=" ("+noPhone+" عليهم دين بدون رقم هاتف.)";
+  $("remList").replaceChildren(...rows.map(s=>{const r=el("div","h"),t=el("div","t",s.c.name),sm=el("small");sm.append(fmtBal(s)+" · ");if(s.last)sm.append(dateEl(s.last));t.append(sm);
+    const b=el("button","btn small"+(sentRem.has(s.c.id)?" ghost":" green"),sentRem.has(s.c.id)?"انبعت ✓":"ابعت");b.type="button";
+    b.onclick=()=>{openWa(s.c,"السلام عليكم "+s.c.name+"، تذكير لطيف من "+document.title.replace("دفتر الدين - ","")+": المبلغ المستحق عليكم "+fmtBal(s,"0")+". نشكر تعاملكم معنا.");sentRem.add(s.c.id);drawRem()};
+    r.append(t,b);return r}))}
+$("remBtn").onclick=()=>{$("menu").hidden=true;$("remPanel").hidden=false;drawRem();$("remPanel").scrollIntoView({block:"start"})};
+$("remAge").onchange=drawRem;$("remClose").onclick=()=>{$("remPanel").hidden=true};
+$("bkBtn").onclick=async()=>{$("menu").hidden=true;
+  const o=await seal(data),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="ledger-backup-"+day()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("نزلت نسخة احتياطية مشفّرة. احفظها بمكان آمن.")};
+$("restoreBtn").onclick=()=>{$("menu").hidden=true;$("restoreF").click()};
+$("restoreF").onchange=async()=>{const f=$("restoreF").files[0];$("restoreF").value="";if(!f)return;
+  try{const o=JSON.parse(await f.text()),rd=await openFile(o,await deriveKey(pass,b64d(o.salt)));
+    data=merge(data,rd);const now=Date.now();rd.customers.filter(c=>!c.del).forEach(c=>{const m=data.customers.find(x=>x.id===c.id);if(m&&m.del){delete m.del;m.u=now}});rd.entries.filter(x=>!x.del).forEach(x=>{const m=data.entries.find(y=>y.id===x.id);if(m)delete m.del});touch();render();toast("اتسترجعت النسخة ودُمجت مع الدفتر.")}
+  catch(e){toast("النسخة ما انفتحت. لازم تكون بنفس كلمة سر الدفتر.")}};
 /* ---------- الدخول ---------- */
 function start(){$("lock").hidden=true;$("app").hidden=false;ui.cur=ls("ataaCur")==="USD"?"USD":"SYP";
   document.querySelectorAll("#curSeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===ui.cur));setSync("ok");render();
