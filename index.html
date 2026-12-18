@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6b45">
 <title>حسابك عند سوبر ماركت عطاء</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
 <style>
 :root{--bg:#f6f3ea;--card:#fff;--ink:#1c2b24;--muted:#6a7a72;--line:#e6e1d3;--green:#1f6b45;--green-d:#154d32;--green-s:#e4f1e9;--red:#c0392b;--red-s:#fbe6e3;--gold:#d9a441;color-scheme:light;--display:'Aref Ruqaa','Tajawal',serif;--body:'Tajawal',system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
@@ -38,18 +38,43 @@ h3{font:700 22px var(--display);margin:22px 0 6px}
 .h b{white-space:nowrap;font-variant-numeric:tabular-nums}.h .p{color:var(--red)}.h .m{color:var(--green-d)}
 .again{margin-top:14px;width:100%;background:none;border:1.5px solid var(--line);color:var(--ink);font-size:16px;min-height:46px}
 .owner{display:block;text-align:center;margin-top:26px;font-size:13px;color:var(--muted);text-decoration:none}
+/* هوية عطاء: أبيض وأسود مع أخضر، كما على اللوحة */
+:root{--display:'Reem Kufi','IBM Plex Sans Arabic',serif;--body:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;--bg:#f7f7f4}
+.brand{text-align:center;display:grid;justify-items:center;gap:2px;margin-bottom:22px}
+.brand .house{margin-bottom:6px}
+.brand .kicker{font:600 14px var(--body);letter-spacing:.35em;color:#555;padding-inline-start:.35em}
+.brand h1{font:700 78px/1.15 var(--display);color:#111;margin:0}
+.brand .rule{width:96px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1f6b45 0 70%,#111 70%);margin:4px 0 8px}
+.brand .sub{margin:0;color:#333;font:600 18px var(--body)}
+#lock{background:#fff;min-height:100vh;max-width:none;padding-top:max(40px,env(safe-area-inset-top,0px));border-top:8px solid #1f6b45}
+#lock>*{max-width:460px;margin-inline:auto}
+#lock form{border:1.5px solid #111;box-shadow:none;border-radius:16px}
+#lock .btn.green{background:#111;border-color:#111;font-size:19px}
+#lock input{border-radius:12px}
+#lock .enc{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;color:#333;font:600 15px var(--body)}
+#lock .enc .ico{font-size:18px}
+.top.pub{background:#fff;color:#111;border-radius:0;border-top:8px solid #1f6b45;border-bottom:1px solid #e3e3dc;padding:max(26px,env(safe-area-inset-top,0px)) 16px 34px;box-shadow:none}
+.top.pub::after{display:none}
+.top.pub .brand{margin:0}
+.top.pub .brand h1{font-size:62px;color:#111}
+body.pubpage{background:#fff}
+.pubpage .wrap{margin-top:0;padding-top:24px}
+.pubpage .card{border:1.5px solid #111;box-shadow:none}
+.pubpage .btn{background:#111;border-radius:12px}
+.pubpage .again{background:none;color:#111;border:1.5px solid #111}
+.pubpage .hint{display:flex;justify-content:center;gap:8px;align-items:center;font:600 15px var(--body);color:#333}
 </style>
 </head>
-<body>
-<header class="top"><div class="logo" aria-hidden="true">ع</div><h1>سوبر ماركت عطاء</h1><p>شوف حسابك وحركاتك</p></header>
+<body class="pubpage">
+<header class="top pub"><div class="brand"><svg class="house" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true"><path d="M6 26L32 6l26 20" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24v20h36V24" fill="none" stroke="#111" stroke-width="3.4" stroke-linejoin="round"/><path d="M27 44V31h10v13" fill="#1f6b45" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg><div class="kicker">سوبر ماركت</div><h1>عطاء</h1><div class="rule"></div><p class="sub">حسابك وحركاتك</p></div></header>
 <main class="wrap">
   <form class="card" id="f" autocomplete="off">
-    <label>اسمك مثل ما هو مكتوب عند المحل<input id="name" required autocomplete="off"></label>
-    <label>رقم هاتفك<input id="phone" inputmode="tel" required autocomplete="off"></label>
+    <label>الاسم كما هو مسجّل في المحل<input id="name" required autocomplete="off"></label>
+    <label>رقم الهاتف<input id="phone" inputmode="tel" required autocomplete="off"></label>
     <button class="btn" id="go">عرض حسابي</button>
     <p class="err" id="err" role="alert"></p>
   </form>
-  <p class="hint" id="hint">حسابك مشفّر، ما حدا بيشوفه غيرك باسمك ورقم هاتفك.<br>التحديث بيظهر خلال دقيقة تقريباً من تسجيل الحركة.</p>
+  <p class="hint" id="hint"><span>مشفّر بين الطرفين</span><span aria-hidden="true">🔒</span></p>
   <section class="res" id="res" hidden></section>
   <a class="owner" href="ledger.html">دخول صاحب المحل</a>
 </main>
@@ -71,18 +96,18 @@ function balText(p){const o=[];[["SYP"],["USD"]].forEach(([k])=>{const v=p[k]||0
 function show(p){
   const owes=(p.SYP||0)>0.005||(p.USD||0)>0.005,none=!balText(p);
   const hero=el("div","hero "+(owes?"debt":"ok"));
-  hero.append(el("h2","",p.n),el("small","",owes?"المطلوب منك":(none?"حسابك":"رصيدك")),el("b","",none?"ما عليك شي":balText(p)));
+  hero.append(el("h2","",p.n),el("small","",owes?"المبلغ المطلوب منك":(none?"حسابك":"رصيدك")),el("b","",none?"لا يوجد عليك مبلغ":balText(p)));
   const u=el("small");u.append("آخر تحديث: ");u.append(dateEl(p.u));hero.append(u);
   const hist=el("div","hist");
   (p.h||[]).forEach(e=>{const r=el("div","h"),t=el("div","t",e.n||(e.a>0?"دين":"تسديد")),s=el("small");s.append(dateEl(e.t));t.append(s);
     r.append(t,el("b",e.a>0?"p":"m",(e.a>0?"+":"−")+nf.format(Math.abs(e.a))+unit(e.c)));hist.append(r)});
-  const again=el("button","btn again","بحث ثاني");again.type="button";again.onclick=()=>{$("res").hidden=true;$("f").hidden=false;$("hint").hidden=false;$("name").value="";$("phone").value="";$("name").focus()};
+  const again=el("button","btn again","بحث جديد");again.type="button";again.onclick=()=>{$("res").hidden=true;$("f").hidden=false;$("hint").hidden=false;$("name").value="";$("phone").value="";$("name").focus()};
   $("res").replaceChildren(hero,...((p.h||[]).length?[el("h3","","آخر الحركات"),hist]:[]),again);$("res").hidden=false;$("f").hidden=true;$("hint").hidden=true}
 $("f").onsubmit=async e=>{
   e.preventDefault();const err=$("err");err.textContent="";
   const nn=normName($("name").value),ph=normPhone($("phone").value);
-  if(!nn||ph.length<9){err.textContent="اكتب اسمك ورقم هاتفك كاملاً.";return}
-  $("go").disabled=true;$("go").textContent="عم نفتح حسابك…";
+  if(!nn||ph.length<9){err.textContent="أدخل الاسم ورقم الهاتف كاملاً.";return}
+  $("go").disabled=true;$("go").textContent="جارٍ فتح الحساب…";
   try{
     let list=null;
     try{const a=await fetch("https://api.github.com/repos/ataa-market/ataa-market.github.io/contents/public.json?ref=main",{cache:"no-store",headers:{Accept:"application/vnd.github.raw+json"}});
@@ -91,11 +116,11 @@ $("f").onsubmit=async e=>{
     const m=await crypto.subtle.importKey("raw",te.encode(nn+"|"+ph),"PBKDF2",false,["deriveBits"]);
     const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode(PUB_SALT),iterations:PUB_ITER},m,512));
     const k=hex(bits.slice(0,16)),it=list.find(i=>i.k===k);
-    if(!it){err.textContent="ما لقينا حساب بهالاسم والرقم. تأكد من الاسم مثل ما هو عند المحل، أو اسأل صاحب المحل.";return}
+    if(!it){err.textContent="لم نعثر على حساب بهذا الاسم والرقم. تأكد من كتابة الاسم كما هو مسجّل في المحل، أو اسأل صاحب المحل.";return}
     const key=await crypto.subtle.importKey("raw",bits.slice(32,64),"AES-GCM",false,["decrypt"]);
     const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(it.iv)},key,b64d(it.d));
     show(JSON.parse(td.decode(pt)))}
-  catch(x){err.textContent="ما قدرنا نفتح الحساب. جرّب بعد شوي."}
+  catch(x){err.textContent="تعذّر فتح الحساب. حاول مجدداً بعد قليل."}
   finally{$("go").disabled=false;$("go").textContent="عرض حسابي"}};
 </script>
 </body>
