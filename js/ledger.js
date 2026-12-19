@@ -225,7 +225,7 @@ async function unlock(auto){
     if(!f){const old=await readFile(FILE,"main");if(old){f=old.json;legacySha=old.sha;migrate=true;sha=null}}
     if(!f){
       if($("setupRow").hidden){$("setupRow").hidden=false;$("setupNote").hidden=false;throw Error("لا يوجد دفتر بعد. أكّد كلمة المرور لإنشاء دفتر جديد.")}
-      if(pass.length<10)throw Error("يجب ألا تقل كلمة المرور عن 10 خانات.");
+      if(pass.length<6)throw Error("يجب ألا تقل كلمة المرور عن 6 خانات.");
       if(pass!==$("ps2").value)throw Error("كلمتا المرور غير متطابقتين.");
       salt=crypto.getRandomValues(new Uint8Array(16));iter=600000;ckey=await deriveKey(pass,salt,iter);data={customers:[],entries:[]};
       await ensureBranch();dirty=true;if(!(await flush()))throw Error(syncMsg||"ما انحفظ الدفتر.")}
